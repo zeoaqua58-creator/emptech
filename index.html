@@ -1,33 +1,487 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login Form | Edu Connect </title>
-  <link rel="stylesheet" href="styles.css">
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StudentXpose</title>
+<style>
+  /* Reset */
+  *, *::before, *::after {
+    box-sizing: border-;
+  }
+  body {
+    margin:0; padding:0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+      Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    background: #000;
+    color: #fff;
+    line-height:1.5;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  /* Container */
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 1rem 1rem 4rem;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: #111;
+    border-bottom: 1px solid #333;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 2rem;
+    padding: 0.6rem 1rem;
+    z-index: 1000;
+  }
+  nav a {
+    color: #fff;
+    font-weight: 500;
+    font-size: 0.95rem;
+    user-select:none;
+    cursor: pointer;
+    padding: 0.3rem 0;
+  }
+  nav a:hover,
+  nav a.active {
+    border-bottom: 2px solid #ff8c00;
+    color: #ff8c00;
+  }
+  nav .wide {
+    flex-basis: 100%;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 0.3rem;
+    font-size: 1rem;
+  }
+
+  /* Content wrapper to give top padding for fixed nav */
+  main {
+    padding-top: 4.5rem;
+  }
+
+  /* About Section */
+  #about {
+    background: #222;
+    padding: 1.25rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+  }
+  #about h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+  }
+  #about p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* Recent Posts */
+  #posts {
+    margin-bottom: 3rem;
+  }
+  #posts h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+  .post-card {
+    background: #222;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 1px 5px rgb(255 255 255 / 0.1);
+    margin-bottom: 1.2rem;
+  }
+  .post-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .post-meta {
+    font-size: 0.9rem;
+    margin-bottom: 0.7rem;
+    color:#ccc;
+  }
+  .post-image {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border: 1px solid #555;
+    margin-bottom: 0.7rem;
+  }
+  .post-excerpt, .post-content {
+    font-size: 1rem;
+    white-space: pre-wrap;
+  }
+
+  /* Posting form */
+  form {
+    margin-bottom: 1.5rem;
+  }
+  form textarea {
+    width: 100%;
+    min-height: 80px;
+    font-size: 1rem;
+    border: 1.8px solid #555;
+    border-radius: 8px;
+    font-family: inherit;
+    padding: 0.75rem 0.8rem;
+    resize: vertical;
+    margin-bottom: 0.7rem;
+    outline-offset: 2px;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.15s ease;
+    background: #333;
+    color: #fff;
+  }
+  form textarea:focus {
+    border-color: #ff8c00;
+    box-shadow: 0 0 5px #ff8c00;
+  }
+  form button {
+    padding: 0.55rem 1rem;
+    background: #ff8c00;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.95rem;
+    user-select:none;
+    transition: background-color 0.3s ease;
+  }
+  form button:hover,
+  form button:focus {
+    background: #e67e00;
+    outline-offset: 2px;
+  }
+
+  /* Commenting styles for STEM and Opinions */
+  .comment-section {
+    border-top: 1px solid #333;
+    padding-top: 0.7rem;
+  }
+  .comment {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    padding-left: 0.5rem;
+    border-left: 3px solid #ff8c00;
+    color: #ccc;
+  }
+  .comment-form {
+    margin-top: 0.5rem;
+  }
+  .comment-form textarea {
+    min-height: 50px;
+    font-size: 0.9rem;
+    background: #333;
+    color: #fff;
+  }
+  .comment-form button {
+    font-size: 0.9rem;
+    padding: 0.3rem 0.7rem;
+    margin-top: 0.3rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 450px) {
+    nav {
+      justify-content: center;
+      gap: 0.5rem 1rem;
+    }
+    nav .wide {
+      font-size: 0.95rem;
+    }
+    .container {
+      padding: 1rem;
+    }
+  }
+</style>
 </head>
 <body>
-  <div class="wrapper">
-    <form action="">
-      <h1>Login</h1>
-      <div class="input-box">
-        <input type="text" placeholder="Username" required>
-        <i class='bx bxs-user'></i>
+<nav aria-label="Primary navigation">
+  <a href="#" id="nav-home" class="active" role="link" tabindex="0">Home</a>
+  <a href="#" id="nav-stem" role="link" tabindex="0">STEM Topics</a>
+  <a href="#" id="nav-opinions" role="link" tabindex="0">Opinions</a>
+  <a href="#" id="nav-lifehacks" role="link" tabindex="0">Life Hacks and Tips</a>
+  <div class="wide" aria-hidden="true"></div>
+</nav>
+
+<main>
+  <!-- HOME PAGE -->
+  <section class="container" id="home-page" aria-label="Home page content">
+    <section id="about">
+      <h2>About StudentXpose</h2>
+      <p>
+         StudentXpose is a website where STEM students can freely share anything with anyone at any time. Through our website, you can connect with your fellow STEM students and discuss things that can make your life as a STEM student easier. It aims to help learners develop a cultivated mindset with the help of every STEM student. It can also help in building relationships with other students; you can find new friends and talk to them while keeping your identity hidden. StudentXpose serves as a helpful space to have a knowledgeable mind, productive thinking, and one united heart.
+      </p>
+    </section>
+  <h2>Recent Posts</h2>
+  <img src="hatdog.jpg"style=width:160px;height:250;">
+  <img src="itlog.jpg"style=width:160px;height:250;">
+
+  <section id="posts" aria-label="Recent posts">
+      
+
+      <form id="home-post-form" aria-label="Add new post on homepage">
+        
+      </form>
+
+      <div id="home-post-list">
+   
+        </article>
       </div>
-      <div class="input-box">
-        <input type="password" placeholder="Password" required>
-        <i class='bx bxs-lock-alt' ></i>
-      </div>
-      <div class="remember-forgot">
-        <label><input type="checkbox">Remember Me</label>
-        <a href="#">Forgot Password</a>
-      </div>
-      <button type="submit" class="btn">Login</button>
-      <div class="register-link">
-        <p>Dont have an account? <a href="#">Register</a></p>
-      </div>
-    </form>
-  </div>
+    </section>
+  </section>
+
+
+  <!-- STEM Topics Page -->
+  <section class="container" id="stem-page" aria-label="STEM Topics page content" style="display:none;">
+    <section id="stem-posts" aria-label="STEM Topics posts">
+      <h2>STEM Topics</h2>
+      <form id="stem-post-form" aria-label="Add new STEM topic post">
+        <textarea id="stem-post-text" placeholder="Share a STEM topic..." required></textarea>
+        <button type="submit">Post</button>
+      </form>
+      <div id="stem-post-list"></div>
+    </section>
+  </section>
+
+  <!-- Opinions Page -->
+  <section class="container" id="opinions-page" aria-label="Opinions page content" style="display:none;">
+    <section id="opinions-posts" aria-label="Opinions posts">
+      <h2>Opinions</h2>
+      <form id="opinions-post-form" aria-label="Add new opinion post">
+        <textarea id="opinions-post-text" placeholder="Share your opinion..." required></textarea>
+        <button type="submit">Post</button>
+      </form>
+      <div id="opinions-post-list"></div>
+    </section>
+  </section>
+
+  <!-- STEM Life Hacks and Tips Page -->
+  <section class="container" id="lifehacks-page" aria-label="STEM Life Hacks and Tips page content" style="display:none;">
+    <section id="lifehacks-posts" aria-label="STEM Life Hacks and Tips posts">
+      <h2> Life Hacks and Tips</h2>
+ <h3>5 Life Hacks to Enhance Studying</h3>
+ <p>•  Time Blocking: This helps ensure you dedicate time to studying and reduces procrastination.
+<p>• Optimize Your Study Space: A consistent environment signals your brain that it's time to focus.
+<p>• Study in Short Bursts: Use the Pomodoro Technique (25 minutes of focused study followed by a 5-minute break) to maintain concentration and prevent mental fatigue.
+<p>• Incorporate Exercise: Physical activity improves cognitive function. 
+<p>• Prioritize Sleep: A well-rested brain is more efficient. Aim for 7-9 hours of quality sleep each night to improve learning and retention.</p> 
+<h2>5 Effective Study Tips</h2>
+<p>• Active Recall:  Try to recall information from memory without looking at your materials.<p>
+<p>• Teach the Material: Explain concepts to someone else (or even to yourself). Teaching forces you to understand the material deeply and identify gaps in your knowledge.
+<p>• Spaced Repetition: This technique reinforces learning over time and improves long-term retention.
+<p>• Use Visual Aids: Visual aids can make complex topics easier to understand and remember.
+<p>• Stay Organized: A well-organized system reduces stress and helps you find information quickly.
+<h2>Stress and Time</h2>
+<p>As a STEM Student, time often feels lacking. While doing activities or experimenting in the lab, a cellphone notification pops up and instantly, you check it. In just a moment, several hours have passed. This is where the problem starts--time is wasted on social media instead of doing schoolwork.
+ <p>Here are the ways to stay balanced:
+<p>1. Set a specific time for using social media: Use a clock or set your apps in settings with limits to control how long you use social media. This helps you see how much time you actually spend online.
+<p>2. Learn to be disciplined: You need to be disciplined in using social media, because the true success is knowing how to discipline and control yourself in using social media.</p>
+<p>3. Adaptable with language and skilled in digital technology:
+Using modern and easy to understand language shows the ability to keep up with the digital age one of the key traits of a modern STEM</p>
+Reminder for STEM Students: Being active on social media is good, but it becomes harmful when used excessively. Remember, the time you invest in studying is an investment in your future.
+    </section>
+  </section>
+  
+    <!-- NEW CONTACT PAGE SECTION -->
+  <section class="container" id="contact-page" aria-label="Contact page content" style="display:none;">
+    <section id="contact-info">
+      <h2>Contact Us</h2>
+      <p>We'd love to hear from you! Use the form below to reach out to the StudentXpose team.</p>
+      <form id="contact-form">
+        <textarea id="contact-message" placeholder="Write your message here..." required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <div id="contact-response" style="margin-top:1rem; color:#ff8c00;"></div>
+    </section>
+  </section>
+</main>
+
+<script>
+// Tab elements
+  const navHome = document.getElementById('nav-home');
+  const navStem = document.getElementById('nav-stem');
+  const navOpinions = document.getElementById('nav-opinions');
+  const navLifehacks = document.getElementById('nav-lifehacks');
+
+  // Page sections
+  const homePage = document.getElementById('home-page');
+  const stemPage = document.getElementById('stem-page');
+  const opinionsPage = document.getElementById('opinions-page');
+  const lifehacksPage = document.getElementById('lifehacks-page');
+
+  // Utility: clear active nav and set active
+  function setActiveNav(activeNav) {
+    [navHome, navStem, navOpinions, navLifehacks].forEach(nav => {
+      nav.classList.toggle('active', nav === activeNav);
+    });
+  }
+  
+  // Show only the selected page
+  function showPage(page) {
+    [homePage, stemPage, opinionsPage, lifehacksPage].forEach(p => {
+      p.style.display = (p === page) ? 'block' : 'none';
+    });
+  }
+
+  // Initial state
+  setActiveNav(navHome);
+  showPage(homePage);
+
+  // Nav click handlers
+  navHome.addEventListener('click', e => {
+    e.preventDefault();
+    setActiveNav(navHome);
+    showPage(homePage);
+  });
+  navStem.addEventListener('click', e => {
+    e.preventDefault();
+    setActiveNav(navStem);
+    showPage(stemPage);
+  });
+  navOpinions.addEventListener('click', e => {
+    e.preventDefault();
+    setActiveNav(navOpinions);
+    showPage(opinionsPage);
+  });
+  navLifehacks.addEventListener('click', e => {
+    e.preventDefault();
+    setActiveNav(navLifehacks);
+    showPage(lifehacksPage);
+  });
+
+  // Homepage posting
+  const homePostForm = document.getElementById('home-post-form');
+  const homePostText = document.getElementById('home-post-text');
+  const homePostList = document.getElementById('home-post-list');
+
+  homePostForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const content = homePostText.value.trim();
+    if (!content) return;
+
+    const postCard = document.createElement('article');
+    postCard.className = 'post-card';
+    postCard.tabIndex = 0;
+
+    const postContent = document.createElement('div');
+    postContent.className = 'post-content';
+    postContent.textContent = content;
+    postCard.appendChild(postContent);
+
+    homePostList.prepend(postCard);
+    homePostText.value = '';
+    homePostText.focus();
+  });
+
+  // Create a post card element with comment functionality
+  function createPostCard(content) {
+    const postCard = document.createElement('article');
+    postCard.className = 'post-card';
+    postCard.tabIndex = 0;
+
+    // Post content
+    const postContent = document.createElement('div');
+    postContent.className = 'post-content';
+    postContent.textContent = content;
+    postCard.appendChild(postContent);
+
+    // Comment section container
+    const commentSection = document.createElement('section');
+    commentSection.className = 'comment-section';
+
+    // Comments container
+    const commentsContainer = document.createElement('div');
+    commentsContainer.className = 'comments-container';
+    commentSection.appendChild(commentsContainer);
+
+    // Comment form
+    const commentForm = document.createElement('form');
+    commentForm.className = 'comment-form';
+    commentForm.setAttribute('aria-label', 'Add comment');
+
+    const commentTextarea = document.createElement('textarea');
+    commentTextarea.placeholder = 'Add a comment...';
+    commentTextarea.required = true;
+    commentForm.appendChild(commentTextarea);
+
+    const commentButton = document.createElement('button');
+    commentButton.type = 'submit';
+    commentButton.textContent = 'Comment';
+    commentForm.appendChild(commentButton);
+
+    commentSection.appendChild(commentForm);
+    postCard.appendChild(commentSection);
+
+    // Handle comment submission
+    commentForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const commentText = commentTextarea.value.trim();
+      if (!commentText) return;
+
+      const commentDiv = document.createElement('div');
+      commentDiv.className = 'comment';
+      commentDiv.textContent = commentText;
+      commentsContainer.appendChild(commentDiv);
+      commentTextarea.value = '';
+      commentTextarea.focus();
+    });
+    return postCard;
+  }
+
+  // STEM Topics posting and commenting
+  const stemPostForm = document.getElementById('stem-post-form');
+  const stemPostText = document.getElementById('stem-post-text');
+  const stemPostList = document.getElementById('stem-post-list');
+
+  stemPostForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const content = stemPostText.value.trim();
+    if (!content) return;
+    const postCard = createPostCard(content);
+    stemPostList.prepend(postCard);
+    stemPostText.value = '';
+    stemPostText.focus();
+  });
+
+// Opinions posting and commenting
+  const opinionsPostForm = document.getElementById('opinions-post-form');
+  const opinionsPostText = document.getElementById('opinions-post-text');
+  const opinionsPostList = document.getElementById('opinions-post-list');
+
+  opinionsPostForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const content = opinionsPostText.value.trim();
+    if (!content) return;
+    const postCard = createPostCard(content);
+    opinionsPostList.prepend(postCard);
+    opinionsPostText.value = '';
+    opinionsPostText.focus();
+  });
+
+  // Life Hacks and Tips posting and commenting
+  const lifehacksPostForm = document.getElementById('lifehacks-post-form');
+  const lifehacksPostText = document.getElementById('lifehacks-post-text');
+  const lifehacksPostList = document.getElementById('lifehacks-post-list');
+
+  lifehacksPostForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const content = lifehacksPostText.value.trim();
+    if (!content) return;
+    const postCard = createPostCard(content);
+    lifehacksPostList.prepend(postCard);
+    lifehacksPostText.value = '';
+    lifehacksPostText.focus();
+  });
+</script>
 </body>
 </html>
